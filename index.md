@@ -2,13 +2,13 @@
 
 _Last updated: December 11, 2026_
 
-Release Recheck ("the app") is a Forge app for Jira Cloud built by Housney. This policy explains what data the app handles and how.
+Release Recheck ("the app") is a Forge app for Jira Cloud built by Housney. This policy covers the public release and versions shared for testing. Available features depend on the installed version.
 
 ## Summary
 
 - The app runs entirely on Atlassian Forge infrastructure.
 - It does **not** send any data to servers outside Atlassian.
-- It stores only Jira issue IDs, workflow status values, and timestamps in Forge app storage.
+- It stores Jira issue IDs and baseline values in Forge app storage. Baselines can include workflow status, fix version and resolution IDs, timestamps, and an internal revision ID.
 - It does not store issue titles, descriptions, comment text, attachments, or user account information.
 
 ## What the app stores
@@ -19,13 +19,17 @@ When a user records a review baseline, the app saves the following in Forge app 
 | --- | --- |
 | Jira issue ID of the review issue | Identify which review the baseline belongs to |
 | Jira issue IDs of the selected evidence issues | Know which issues to compare later |
-| Workflow status ID and status name of each evidence issue at the time of the review | Detect status changes after the review |
+| Workflow status ID and status name, fix version IDs, and resolution ID of each evidence issue at the time of the review | Detect status, fix version, and resolution changes after the review |
 | Time the baseline was recorded and an internal version identifier | Show when the review was confirmed and prevent outdated updates |
-| Time the app last detected a status or link change on an evidence issue | Show the "Recheck needed" badge (automatically deleted after 30 days) |
+| Time the app last detected a status, fix version, resolution, or link change on an evidence issue | Show the "Recheck needed" badge (automatically deleted after 30 days) |
 
 ## What the app reads but does not store
 
-To show the panel and answer Rovo questions, the app reads issue keys, summaries, statuses, and issue links from Jira **with the permissions of the signed-in user**. This information is shown to that user only and is not saved by the app. Issues the user cannot access are shown only as "unavailable", with no details.
+The app uses the signed-in user's Jira permissions to read issue keys, summaries, statuses, fix versions, resolutions, issue links, and evidence change history. When available, the Rovo action uses the displayed author name and timestamp from relevant Jira history entries. The app does not store those names or history entries. Baseline values retained in Forge are listed above. Issues the user cannot access are shown only as "unavailable", with no details.
+
+## Issue links
+
+When a user explicitly approves linking selected evidence, the app creates the chosen Jira issue links with that user's Jira permissions. Jira stores the links.
 
 ## Comments
 
