@@ -22,6 +22,7 @@ When a user records a review baseline, the app saves the following in Forge app 
 | Workflow status ID and status name, fix version IDs, and resolution ID of each evidence issue at the time of the review | Detect status, fix version, and resolution changes after the review |
 | Time the baseline was recorded and an internal version identifier | Show when the review was confirmed and prevent outdated updates |
 | Time the app last detected a status, fix version, resolution, or link change on an evidence issue | Show the "Recheck needed" badge (automatically deleted after 30 days) |
+| Whether the reviewer enabled Jira filter visibility | Update the review status in Jira filters when opted in |
 
 ## What the app reads but does not store
 
@@ -30,6 +31,10 @@ The app uses the signed-in user's Jira permissions to read issue keys, summaries
 ## Issue links
 
 When a user explicitly approves linking selected evidence, the app creates the chosen Jira issue links with that user's Jira permissions. Jira stores the links.
+
+## Jira filter status
+
+If a reviewer enables Jira filter visibility when recording a baseline, the app stores a status value on the Jira review issue. Detected evidence changes update that value. The property contains only the generic review status and is available to people who can browse the review issue. It contains no evidence names, descriptions, history, or author information. The app removes the property when the reviewer clears the baseline or saves a baseline with visibility turned off. A property still present after uninstall remains in Jira.
 
 ## Comments
 
