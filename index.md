@@ -21,9 +21,10 @@ When a user records a review baseline, the app saves the following in Forge app 
 | Jira issue IDs of the selected evidence issues | Know which issues to compare later |
 | Workflow status ID and status name, fix version IDs, and resolution ID of each evidence issue at the time of the review | Detect status, fix version, and resolution changes after the review |
 | Time the baseline was recorded and an internal version identifier | Show when the review was confirmed and prevent outdated updates |
-| Time the app last detected a status, fix version, resolution, or link change on an evidence issue | Show the "Recheck needed" badge (automatically deleted after 30 days) |
+| Time the app last detected relevant activity, recorded per evidence issue and baseline revision | Refresh review status. Only callers who can open the evidence in Jira receive its activity signal. Markers expire after 30 days. |
 | Whether the reviewer enabled Jira filter visibility | Update the review status in Jira filters when opted in |
 | Whether the reviewer enabled watcher notifications and whether the app has attempted one for the baseline | Prevent duplicate automatic alerts. The app deletes the alert marker when the baseline is replaced or cleared. |
+| Review issue ID and automatic updates awaiting retry, with the relevant baseline revision for watcher notifications | Retry pending Jira updates. The app deletes pending records when they are processed. |
 
 ## What the app reads but does not store
 
@@ -37,13 +38,13 @@ When a user explicitly approves linking selected evidence, the app creates the c
 
 For an opted-in review, the app can use its Jira permissions after an event to check issue links, status, fix versions, and resolution. This check updates the generic Jira filter status and retrieves no issue summaries, descriptions, or change history. The status can reflect evidence that some viewers of this review cannot open.
 
-If a reviewer enables Jira filter visibility when recording a baseline, the app stores a status value on the Jira review issue. Detected evidence changes update that value. The property contains only the generic review status and is available to people who can browse the review issue. It contains no evidence names, descriptions, history, or author information. The app removes the property when the reviewer clears the baseline or saves a baseline with visibility turned off. A property still present after uninstall remains in Jira.
+If a reviewer enables Jira filter visibility when recording a baseline, the app stores a status value on the Jira review issue. Detected evidence changes update that value. The property contains only the generic review status and is available to people who can browse the review issue. It contains no evidence names, descriptions, history, or author information. People and apps with Jira access to edit the issue can also change this property. The app removes the property when the reviewer clears the baseline or saves a baseline with visibility turned off. A background job retries failed property updates. A property still present after uninstall remains in Jira.
 
 ## Comments
 
 When a user approves and submits a comment in the panel, the app posts it as that user. Jira stores the comment.
 
-If a reviewer enables watcher notifications when recording a baseline, the app checks issue links, status, fix versions, and resolution using its Jira permissions after a change event. It can post one fixed comment as the app on the Jira review issue for the first confirmed high-risk change per baseline. The comment contains no evidence issue keys, titles, change types, or counts. Changes to evidence some viewers cannot open can trigger the comment. Jira can notify watchers, including by email, according to Jira notification settings. The app does not access watcher details or send email itself.
+If a reviewer with Jira's Add Comments permission enables watcher notifications when recording a baseline, the app checks issue links, status, fix versions, and resolution using its Jira permissions after a change event. A one-click recheck keeps that setting. The app can post one fixed comment as the app on the Jira review issue for the first confirmed high-risk change per baseline. The comment contains no evidence issue keys, titles, change types, or counts. Changes to evidence some viewers cannot open can trigger the comment. Jira can notify watchers, including by email, according to Jira notification settings. The app does not access watcher details or send email itself.
 
 ## Rovo
 
@@ -55,7 +56,7 @@ The app writes operational logs to Atlassian's Forge logging service. These logs
 
 ## Data retention and deletion
 
-Stored data remains in Forge app storage while the app is installed. Users can replace or clear a baseline at any time from the panel. Event activity markers expire automatically after 30 days. Automatic notification markers are deleted when their baselines are replaced or cleared. When the app is uninstalled, its Forge app storage is handled according to Atlassian's Forge data retention rules.
+Stored data remains in Forge app storage while the app is installed. Users with Jira permission to edit the review can clear its baseline from the panel even when evidence is unavailable. Replacing a baseline requires access to the recorded evidence. Event activity markers expire automatically after 30 days. Automatic notification markers are deleted when their baselines are replaced or cleared. When the app is uninstalled, its Forge app storage is handled according to Atlassian's Forge data retention rules.
 
 ## Sharing
 
