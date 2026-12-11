@@ -34,6 +34,8 @@ When a user explicitly approves linking selected evidence, the app creates the c
 
 ## Jira filter status
 
+For an opted-in review, the app can use its Jira permissions after an event to check issue links, status, fix versions, and resolution. This check updates the generic Jira filter status and retrieves no issue summaries, descriptions, or change history. The status can reflect evidence that some viewers of this review cannot open.
+
 If a reviewer enables Jira filter visibility when recording a baseline, the app stores a status value on the Jira review issue. Detected evidence changes update that value. The property contains only the generic review status and is available to people who can browse the review issue. It contains no evidence names, descriptions, history, or author information. The app removes the property when the reviewer clears the baseline or saves a baseline with visibility turned off. A property still present after uninstall remains in Jira.
 
 ## Comments
