@@ -23,6 +23,7 @@ When a user records a review baseline, the app saves the following in Forge app 
 | Time the baseline was recorded and an internal version identifier | Show when the review was confirmed and prevent outdated updates |
 | Time the app last detected a status, fix version, resolution, or link change on an evidence issue | Show the "Recheck needed" badge (automatically deleted after 30 days) |
 | Whether the reviewer enabled Jira filter visibility | Update the review status in Jira filters when opted in |
+| Whether the reviewer enabled watcher notifications and whether the app has attempted one for the baseline | Prevent duplicate automatic alerts. The app deletes the alert marker when the baseline is replaced or cleared. |
 
 ## What the app reads but does not store
 
@@ -40,7 +41,9 @@ If a reviewer enables Jira filter visibility when recording a baseline, the app 
 
 ## Comments
 
-The app posts a comment to Jira only when a user writes or reviews the text, checks the approval box, and selects "Post approved comment". The comment is posted as that user and is stored by Jira, not by the app.
+When a user approves and submits a comment in the panel, the app posts it as that user. Jira stores the comment.
+
+If a reviewer enables watcher notifications when recording a baseline, the app checks issue links, status, fix versions, and resolution using its Jira permissions after a change event. It can post one fixed comment as the app on the Jira review issue for the first confirmed high-risk change per baseline. The comment contains no evidence issue keys, titles, change types, or counts. Changes to evidence some viewers cannot open can trigger the comment. Jira can notify watchers, including by email, according to Jira notification settings. The app does not access watcher details or send email itself.
 
 ## Rovo
 
@@ -52,7 +55,7 @@ The app writes operational logs to Atlassian's Forge logging service. These logs
 
 ## Data retention and deletion
 
-Stored data remains in Forge app storage while the app is installed. Users can replace or clear a baseline at any time from the panel. Change markers expire automatically after 30 days. When the app is uninstalled, its Forge app storage is handled according to Atlassian's Forge data retention rules.
+Stored data remains in Forge app storage while the app is installed. Users can replace or clear a baseline at any time from the panel. Event activity markers expire automatically after 30 days. Automatic notification markers are deleted when their baselines are replaced or cleared. When the app is uninstalled, its Forge app storage is handled according to Atlassian's Forge data retention rules.
 
 ## Sharing
 
